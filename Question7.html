@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            text-align: center;
+        }
+
+        th {
+            background-color: #3f8a9e;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        .row1 {
+            background-color: #d0d7dc;
+        }
+
+        .row2 {
+            background-color: #b8c2c9;
+        }
+    </style>
+</head>
+<body>
+    <h3>Student Table</h3>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>S.N.</th>
+            <th>Name</th>
+            <th>Image</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+    let names = ["Name 1", "Name 2", "Name 3", "Name 4"];
+    let images = ["1.jpg", "2.jpg", "3.jpg", "4.jpg"];
+
+    let output = "";
+
+    for (let i = 0; i < names.length; i++) {
+        let rowClass = (i % 2 === 0) ? "row1" : "row2";
+
+        output += "<tr class='" + rowClass + "'>";
+        output += "<td>" + (i + 1) + "</td>";
+        output += "<td>" + names[i] + "</td>";
+        output += "<td>" + images[i] + "</td>";
+        output += "</tr>";
+    }
+
+    document.getElementById("tableBody").innerHTML = output;
+</script>
+
+    
+</body>
+</html>

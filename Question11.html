@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Add and Display</title>
+    </head>
+<body>
+    <h3>Add items to array</h3>
+
+<input type="text" id="inputBox" placeholder="Enter a number">
+<button onclick="addItem()">Add</button>
+<button onclick="displayItems()">Display</button>
+
+<p id="output"></p>
+
+<script>
+    let arr = [];
+
+    function addItem() {
+        let value = document.getElementById("inputBox").value;
+        
+        if (value === "") {
+            alert("Please enter a value");
+            return;
+        }
+
+        arr.push(value);
+        document.getElementById("inputBox").value = "";
+    }
+
+    function displayItems() {
+        let result = "";
+        
+        for (let i = 0; i < arr.length; i++) {
+            result += "Element " + i + " = " + arr[i] + "<br>";
+        }
+
+        document.getElementById("output").innerHTML = result;
+    }
+</script>
+
+    
+</body>
+</html>
